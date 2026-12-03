@@ -39,7 +39,7 @@ function applyFilters(){
   group.querySelector('[data-more]').hidden=active||group.querySelectorAll('.extra').length===0;
   total+=visible;
  }
- $('#estado').textContent=total+' '+(total===1?'sesión':'sesiones')+(active?' encontradas':' · elige una unidad para empezar');
+ $('#estado').textContent=total+' '+(total===1?'sesión':'sesiones')+(active?(total===1?' encontrada':' encontradas'):' · elige una unidad para empezar');
  $('#empty').hidden=total>0;$('#clear').hidden=!active;
  $$('[data-filter]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.filter===filter)));
  $('#resources-only').setAttribute('aria-pressed',String(onlyResources));
